@@ -1,0 +1,63 @@
+generator client {
+    provider = "prisma-client-js"
+}
+
+datasource db {
+    provider = "sqlite"
+    url = env("DATABASE_URL")
+}
+
+model Beat {
+    id String @id @default(uuid())
+    youtubeId String @unique
+    title String
+    channelName String
+    artistTag String?
+    durationSec Int
+    thumbnail String?
+    bpm Int?
+    musicKey String?
+    viewCount Int?
+    publishedAt DateTime?
+    sourceUrl String
+
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+
+    download Download?
+    favorite Favorite?
+
+    @@index([artistTag])
+    @@index([bpm])
+}
+
+model Download {
+    id String @id @default(uuid())
+    beat Beat @relation(fields: [beatId], references: [id], onDelete: Cascade)
+    beatId String @unique
+    mp3Path String?
+    wavPath String?
+    fileSizeMp3 Int?
+    fileSizeWav Int?
+    status String @default("pending")
+    errorMsg String?
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+}
+
+model Favorite {
+    id String @id @default(uuid())
+    beat Beat @relation(fields: [beatId], references: [id], onDelete: Cascade)
+    beatId String @unique
+    addedAt DateTime @default(now())
+    playlist String?
+}
+
+model PlayHistory {
+    id String @id @default(uuid())
+    beatId String
+    playedAt DateTime @default(now())
+
+    @@index([beatId])
+    @@index([playedAt])
+}

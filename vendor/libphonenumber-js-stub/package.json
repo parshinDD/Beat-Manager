@@ -1,0 +1,15 @@
+{
+  "name": "libphonenumber-js",
+  "version": "1.0.0-stub",
+  "description": "Локальная CommonJS-заглушка",
+  "main": "index.js",
+  "type": "commonjs",
+  "exports": {
+    ".": "./index.js",
+    "./core": "./core.js",
+    "./max": "./max.js",
+    "./min": "./min.js",
+    "./package.json": "./package.json",
+    "./*": "./index.js"
+  }
+}

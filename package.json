@@ -1,0 +1,23 @@
+{
+  "name": "beat-manager",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Локальный менеджер free type beat с YouTube",
+  "workspaces": ["apps/frontend", "apps/backend"],
+  "scripts": {
+    "setup": "node scripts/setup-binaries.js && npm install --workspaces && cd apps/backend && npm run prisma:generate",
+    "dev:backend": "cd apps/backend && npm run start:dev",
+    "dev:frontend": "cd apps/frontend && npm run dev",
+    "dev:tauri": "cd apps/desktop/src-tauri && cargo tauri dev",
+    "build:backend": "cd apps/backend && npm run build && npm run package:sidecar",
+    "build:frontend": "cd apps/frontend && npm run build",
+    "build:app": "npm run build:backend && cd apps/desktop/src-tauri && cargo tauri build",
+    "db:migrate": "cd apps/backend && npm run prisma:migrate:dev"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^1.6.0"
+  },
+  "overrides": {
+    "libphonenumber-js": "file:./vendor/libphonenumber-js-stub"
+  }
+}
